@@ -110,9 +110,6 @@ public abstract class LogFactory {
      * @param t the Throwable to check
      */
     protected static void handleThrowable(Throwable t) {
-        if (t instanceof ThreadDeath) {
-            throw (ThreadDeath) t;
-        }
         if (t instanceof VirtualMachineError) {
             throw (VirtualMachineError) t;
         }
