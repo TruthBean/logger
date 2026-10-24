@@ -203,6 +203,7 @@ public interface ConfigurableLogger extends Logger {
                 || "org.mybatis.logging.Logger".equals(className)
                 || "org.springframework.boot.logging.DeferredLog".equals(className)
                 || "ch.qos.logback.classic.Logger".equals(className)
+                || "jakarta.mail.MailLogger".equals(className)
                 || "org.apache.dubbo.common.logger.jcl.JclLogger".equals(className)
                 || "org.apache.dubbo.common.logger.jdk.JdkLogger".equals(className)
                 || "org.apache.dubbo.common.logger.log4j.Log4jLogger".equals(className)
