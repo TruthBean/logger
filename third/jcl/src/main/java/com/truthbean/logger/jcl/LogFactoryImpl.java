@@ -14,8 +14,8 @@ import com.truthbean.LoggerFactory;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
-import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * @author TruthBean/Rogar·Q
@@ -25,7 +25,7 @@ import java.util.Map;
 public class LogFactoryImpl extends LogFactory {
     private volatile static LogFactoryImpl instance;
 
-    private final Map<String, Object> attributes = new HashMap<>();
+    private final Map<String, Object> attributes = new ConcurrentHashMap<>();
 
     public LogFactoryImpl() {
     }

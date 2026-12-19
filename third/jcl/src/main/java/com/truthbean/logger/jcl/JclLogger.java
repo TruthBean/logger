@@ -111,6 +111,6 @@ public class JclLogger implements Log {
 
     @Override
     public void warn(Object message, Throwable t) {
-        logger.log(LogLevel.TRACE, message, t, (Object[]) null);
+        logger.log(LogLevel.WARN, message, t, (Object[]) null);
     }
 }

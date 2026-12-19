@@ -23,7 +23,7 @@ import java.util.function.Supplier;
  */
 public class JdkSystemLogger implements System.Logger {
 
-    private LogLevel level;
+    private volatile LogLevel level;
     private final String name;
     private final Logger logger;
 
@@ -68,10 +68,10 @@ public class JdkSystemLogger implements System.Logger {
                 return LogLevel.DEBUG;
             case TRACE:
                 return LogLevel.TRACE;
-            default:
-                return LogLevel.FATAL;
             case OFF:
                 return LogLevel.OFF;
+            default:
+                return LogLevel.FATAL;
         }
     }
 

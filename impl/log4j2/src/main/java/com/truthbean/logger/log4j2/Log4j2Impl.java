@@ -239,7 +239,7 @@ public class Log4j2Impl implements ConfigurableLogger {
     public void log(LogLevel level, String message, Throwable e) {
         if (isLoggable(level)) {
             if (abstractLogger != null) {
-                this.loggerWrapper.logIfEnabled(FQCN, toLevel(level).orElse(defaultLevel), MARKER, message);
+                this.loggerWrapper.logIfEnabled(FQCN, toLevel(level).orElse(defaultLevel), MARKER, message, e);
             } else {
                 this.rawLogger.log(toLevel(level).orElse(defaultLevel), MARKER, message, e);
             }

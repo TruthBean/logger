@@ -54,9 +54,9 @@ public class JulLevel extends Level {
             return LogLevel.WARN;
         } else if (julLevelValue <= Level.INFO.intValue() && julLevelValue > Level.CONFIG.intValue()) {
             return LogLevel.INFO;
-        } else if (julLevelValue <= Level.CONFIG.intValue() && julLevelValue > Level.FINE.intValue()) {
+        } else if (julLevelValue <= Level.CONFIG.intValue() && julLevelValue >= Level.FINE.intValue()) {
             return LogLevel.DEBUG;
-        } else if (julLevelValue <= Level.FINE.intValue() && julLevelValue >= Level.FINEST.intValue()) {
+        } else if (julLevelValue < Level.FINE.intValue() && julLevelValue >= Level.FINEST.intValue()) {
             return LogLevel.TRACE;
         } else if (julLevelValue < Level.FINEST.intValue() && julLevelValue >= Level.ALL.intValue()) {
             return LogLevel.ALL;

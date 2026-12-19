@@ -55,7 +55,7 @@ logger adapter
         或者使用
         <!-- slf4j adapter -->
         <dependency>
-          <groupId>com.truthbean.logger</groupId>
+          <groupId>com.truthbean</groupId>
           <artifactId>truthbean-logger-to-slf4j</artifactId>
           <version>0.7.0-RELEASE</version>
         </dependency>

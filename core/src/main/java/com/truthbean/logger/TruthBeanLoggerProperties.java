@@ -55,7 +55,7 @@ public class TruthBeanLoggerProperties {
 
     public void setSystemOut(boolean systemOut) {
         this.systemOut = systemOut;
-        System.setProperty(LoggerConfig.STD_OUT, String.valueOf(no));
+        System.setProperty(LoggerConfig.STD_OUT, String.valueOf(systemOut));
     }
 
     public boolean isStdoutColor() {
@@ -64,7 +64,7 @@ public class TruthBeanLoggerProperties {
 
     public void setStdoutColor(boolean stdoutColor) {
         this.stdoutColor = stdoutColor;
-        System.setProperty(LoggerConfig.STD_OUT, String.valueOf(stdoutColor));
+        System.setProperty(LoggerConfig.COLOR_LOGGER, String.valueOf(stdoutColor));
     }
 
     public boolean isUseName() {

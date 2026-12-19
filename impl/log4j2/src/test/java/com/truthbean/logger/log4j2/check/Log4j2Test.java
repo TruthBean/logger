@@ -77,6 +77,23 @@ class Log4j2Test {
     }
 
     @Test
+    void testWarn() {
+        LOGGER.warn("warn");
+        LOGGER.warn("warn{},{},{}", 55, "7777", this);
+        service.warn();
+
+        LOGGER.warn("66666666", new RuntimeException("7777"));
+        LOGGER.warn("warn");
+        LOGGER.warn("warn{},{warn},{}", 55, "7777", this);
+        LOGGER.warn("msg");
+        LOGGER.warn(() -> "msg");
+        LOGGER.warn("msg{}", 123);
+        LOGGER.warn(this, 123);
+        LOGGER.warn(this);
+        LOGGER.warn("msg({}),({}),特{}朗普", 1, "444", "吹牛");
+    }
+
+    @Test
     void testError() {
         LOGGER.error("66666666", new RuntimeException("7777"));
         service.error();

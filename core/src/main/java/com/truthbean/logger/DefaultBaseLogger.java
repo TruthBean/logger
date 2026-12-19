@@ -170,7 +170,7 @@ public class DefaultBaseLogger implements BaseLogger {
             return;
         }
         if (isLoggable(level)) {
-            trace(MessageHelper.toString(message), e, params);
+            log(level, MessageHelper.toString(message), e, params);
         }
     }
 

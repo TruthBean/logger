@@ -59,7 +59,7 @@ public class MessageHelper {
 
     public static StringBuilder buildMessage(boolean color, String level, String threadName, String location) {
         var logger = new StringBuilder();
-        if (level == null) {
+        if (level == null || level.isEmpty() || level.equals("OFF")) {
             return logger;
         }
         if (color) {
@@ -67,7 +67,7 @@ public class MessageHelper {
         }
         logger.append(DateTimeHelper.nowStr()).append("\033[0m ");
         switch (level) {
-            case "OFF", "FATAL" -> {
+            case "FATAL" -> {
                 if (color) {
                     logger.append("\33[31;1m");
                 }
@@ -136,7 +136,7 @@ public class MessageHelper {
                     logger.append(" : ");
                 }
             }
-            case "INFO" -> {
+            case "INFO", "CONFIG" -> {
                 if (color) {
                     logger.append("\33[92;1m");
                 }
@@ -159,7 +159,7 @@ public class MessageHelper {
                     logger.append(" : ");
                 }
             }
-            case "DEBUG", "CONFIG" -> {
+            case "DEBUG", "FINE" -> {
                 if (color) {
                     logger.append("\33[94;1m");
                 }
@@ -182,7 +182,7 @@ public class MessageHelper {
                     logger.append(" : ");
                 }
             }
-            case "FINE", "TRACE", "FINER", "FINEST" -> {
+            case "TRACE", "FINER", "FINEST" -> {
                 if (color) {
                     logger.append("\33[95;1m");
                 }

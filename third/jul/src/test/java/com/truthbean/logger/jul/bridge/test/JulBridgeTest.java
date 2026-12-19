@@ -35,19 +35,38 @@ public class JulBridgeTest {
     public void testLogger() {
         Logger logger = LoggerFactory.getLogger(JulBridgeTest.class);
         logger.trace("logger");
+        logger.debug("logger");
+        logger.info("logger");
+        logger.warn("logger");
+        logger.error("logger");
+        logger.fatal("logger");
     }
 
     @Test
     public void testJdk9() {
         System.Logger logger = System.getLogger(JulBridgeTest.class.getName());
         Console.println(logger);
-        logger.log(System.Logger.Level.TRACE, "jdk9");
-        logger.log(System.Logger.Level.ERROR, "jdk9", new RuntimeException("2333"));
+        logger.log(System.Logger.Level.ALL, "jdk9 ALL");
+        logger.log(System.Logger.Level.TRACE, "jdk9 TRACK");
+        logger.log(System.Logger.Level.TRACE, "jdk9 TRACE", new RuntimeException("2333 TRACK"));
+        logger.log(System.Logger.Level.DEBUG, "jdk9 DEBUG", new RuntimeException("2333 DEBUG"));
+        logger.log(System.Logger.Level.INFO, "jdk9 INFO", new RuntimeException("2333 INFO"));
+        logger.log(System.Logger.Level.WARNING, "jdk9 WARNING", new RuntimeException("2333 WARNING"));
+        logger.log(System.Logger.Level.ERROR, "jdk9 ERROR", new RuntimeException("2333 ERROR"));
+        logger.log(System.Logger.Level.OFF, "jdk9 OFF", new RuntimeException("2333 OFF"));
     }
 
     @Test
     public void testJul() {
         java.util.logging.Logger logger = java.util.logging.Logger.getLogger(JulBridgeTest.class.getName());
+        logger.log(Level.ALL, "jul ALL");
         logger.log(Level.FINEST, "jul");
+        logger.log(Level.FINER, "jul FINER");
+        logger.log(Level.FINE, "jul FINE");
+        logger.log(Level.CONFIG, "jul CONFIG");
+        logger.log(Level.INFO, "jul INFO");
+        logger.log(Level.WARNING, "jul WARNING");
+        logger.log(Level.SEVERE, "jul SEVERE");
+        logger.log(Level.OFF, "jul OFF");
     }
 }

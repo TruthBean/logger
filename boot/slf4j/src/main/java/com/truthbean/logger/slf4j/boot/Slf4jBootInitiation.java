@@ -24,6 +24,8 @@ import org.slf4j.bridge.SLF4JBridgeHandler;
  * Created on 2020-10-30 12:20
  */
 public class Slf4jBootInitiation implements LoggerInitiation {
+    private volatile LoggerContext loggerContext;
+
     @Override
     public void init() {
         SLF4JBridgeHandler.removeHandlersForRootLogger();
@@ -72,8 +74,10 @@ public class Slf4jBootInitiation implements LoggerInitiation {
     }
 
     private ch.qos.logback.classic.Logger getLogger(String name) {
-        var factory = getLoggerContext();
-        return factory.getLogger(getLoggerName(name));
+        if (this.loggerContext == null) {
+            this.loggerContext = getLoggerContext();
+        }
+        return this.loggerContext.getLogger(getLoggerName(name));
     }
 
     private String getLoggerName(String name) {
@@ -91,6 +95,8 @@ public class Slf4jBootInitiation implements LoggerInitiation {
 
     @Override
     public void destroy() {
+        loggerContext.stop();
+        loggerContext = null;
         SLF4JBridgeHandler.uninstall();
     }
 }

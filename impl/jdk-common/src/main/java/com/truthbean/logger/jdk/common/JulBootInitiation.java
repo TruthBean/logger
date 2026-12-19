@@ -81,8 +81,8 @@ public class JulBootInitiation implements LoggerInitiation {
                 case ALL:
                     level = JulLevel.ALL;
                     break;
-                default:
                 case ERROR:
+                default:
                     break;
             }
             logger.setLevel(level);
